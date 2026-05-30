@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+
+        Style - Know Your Style
+
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+<body>
+
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="logo">
+
+            Style
+
+        </div>
+
+
+        <nav>
+
+            <ul>
+
+                <li>
+                    <a href="#home">
+                        Home
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#products">
+                        Products
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#about">
+                        About
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#contact">
+                        Contact
+                    </a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+
+        <!-- HEADER BUTTONS -->
+
+        <div class="header-buttons">
+
+            <!-- SEARCH -->
+
+            <input
+                type="text"
+                id="search-input"
+                placeholder="Search products..."
+                onkeyup="searchProducts()"
+            >
+
+
+            <!-- CART BUTTON -->
+
+            <button
+                class="cart-btn"
+                onclick="toggleCart()"
+            >
+
+                🛒 Cart
+                (<span id="cart-count">0</span>)
+
+            </button>
+
+
+            <!-- PROFILE -->
+
+            <a href="profile.html">
+
+                <button class="cart-btn">
+
+                    My Account
+
+                </button>
+
+            </a>
+
+
+            <!-- LOGIN -->
+
+            <a href="login.html">
+
+                <button class="login-btn">
+
+                    Login
+
+                </button>
+
+            </a>
+
+
+            <!-- LOGOUT -->
+
+            <button
+                class="logout-btn"
+                onclick="logout()"
+            >
+
+                Logout
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- HERO -->
+
+    <section
+        id="home"
+        class="hero"
+    >
+
+        <div class="hero-overlay">
+
+            <h1>
+
+                Know Your Style
+
+            </h1>
+
+            <p>
+
+                by Shivani Chaudhary
+
+            </p>
+
+            <button onclick="scrollToProducts()">
+
+                Shop Now
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- PRODUCTS -->
+
+    <section
+        id="products"
+        class="products-section"
+    >
+
+        <h2>
+
+            Trending Products
+
+        </h2>
+
+
+        <div
+            class="products-container"
+            id="products-container"
+        >
+
+        </div>
+
+    </section>
+
+
+    <!-- CART SIDEBAR -->
+
+    <div
+        class="cart-sidebar"
+        id="cart-sidebar"
+    >
+
+        <div class="cart-header">
+
+            <h2>
+
+                My Cart
+
+            </h2>
+
+            <button onclick="toggleCart()">
+
+                ✖
+
+            </button>
+
+        </div>
+
+
+        <div id="cart-items">
+
+        </div>
+
+
+        <div class="cart-footer">
+
+            <h3>
+
+                Total: ₹
+                <span id="cart-total">
+
+                    0
+
+                </span>
+
+            </h3>
+
+            <button onclick="proceedToPayment()">
+
+                Proceed To Payment
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- ABOUT -->
+
+    <section
+        id="about"
+        class="about-section"
+    >
+
+        <h2>
+
+            About Style
+
+        </h2>
+
+        <p>
+
+            Style is a modern fashion e-commerce website
+            for clothing, shoes, handbags, accessories,
+            watches and premium fashion products.
+
+        </p>
+
+    </section>
+
+
+    <!-- CONTACT -->
+
+    <section
+        id="contact"
+        class="contact-section"
+    >
+
+        <h2>
+
+            Contact Us
+
+        </h2>
+
+        <p>
+
+            Email: style@gmail.com
+
+        </p>
+
+        <p>
+
+            Phone: +91 9876543210
+
+        </p>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+
+            © 2026 Style |
+            Know Your Style by Shivani Chaudhary
+
+        </p>
+
+    </footer>
+
+
+    <!-- CHATBOT -->
+
+    <div class="chatbot-container">
+
+        <div
+            class="chatbot-icon"
+            onclick="toggleChatbot()"
+        >
+
+            💬
+
+        </div>
+
+
+        <div
+            class="chatbot-box"
+            id="chatbot-box"
+        >
+
+            <div class="chat-header">
+
+                Style AI Assistant
+
+            </div>
+
+
+            <div
+                class="chat-messages"
+                id="chat-messages"
+            >
+
+                <div class="bot-message">
+
+                    Hello 👋 <br>
+                    Welcome to Style!
+
+                </div>
+
+            </div>
+
+
+            <div class="chat-input">
+
+                <input
+                    type="text"
+                    id="user-input"
+                    placeholder="Ask something..."
+                >
+
+                <button onclick="sendMessage()">
+
+                    Send
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- SCRIPT -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

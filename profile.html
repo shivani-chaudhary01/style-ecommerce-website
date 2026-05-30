@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Style Profile</title>
+
+    <link rel="stylesheet" href="profile.css">
+
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <h2>
+
+            Style
+
+        </h2>
+
+        <ul>
+
+            <li onclick="showSection('profile')">
+
+                My Profile
+
+            </li>
+
+            <li onclick="showSection('orders')">
+
+                My Orders
+
+            </li>
+
+            <li onclick="showSection('wishlist')">
+
+                Wishlist
+
+            </li>
+
+            <li onclick="showSection('cart')">
+
+                My Cart
+
+            </li>
+
+            <li onclick="logout()">
+
+                Logout
+
+            </li>
+
+        </ul>
+
+    </div>
+
+
+    <!-- MAIN CONTENT -->
+
+    <div class="main-content">
+
+
+        <!-- PROFILE -->
+
+        <div id="profile" class="section active-section">
+
+            <h1>
+
+                My Profile
+
+            </h1>
+
+            <div class="profile-card">
+
+                <img 
+                    id="profile-image"
+                    src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+                >
+
+                <h2 id="user-name">
+
+                    User Name
+
+                </h2>
+
+                <p id="user-email">
+
+                    user@email.com
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- ORDERS -->
+
+        <div id="orders" class="section">
+
+            <h1>
+
+                My Orders
+
+            </h1>
+
+            <div id="orders-list">
+
+                No Orders Yet
+
+            </div>
+
+        </div>
+
+
+        <!-- WISHLIST -->
+
+        <div id="wishlist" class="section">
+
+            <h1>
+
+                Wishlist
+
+            </h1>
+
+            <div id="wishlist-items">
+
+                No Wishlist Items
+
+            </div>
+
+        </div>
+
+
+        <!-- CART -->
+
+        <div id="cart" class="section">
+
+            <h1>
+
+                My Cart
+
+            </h1>
+
+            <div id="cart-items">
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script src="profile.js"></script>
+
+</body>
+
+</html>

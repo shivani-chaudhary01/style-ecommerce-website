@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta 
+        name="viewport" 
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+
+        Style Login
+
+    </title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial,sans-serif;
+        }
+
+        body{
+
+            min-height:100vh;
+
+            display:flex;
+
+            justify-content:center;
+
+            align-items:center;
+
+            background:
+            linear-gradient(
+                rgba(0,0,0,0.6),
+                rgba(0,0,0,0.6)
+            ),
+            url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1400')
+            center/cover no-repeat;
+
+            padding:20px;
+        }
+
+        .login-box{
+
+            width:400px;
+
+            background:white;
+
+            padding:35px;
+
+            border-radius:15px;
+
+            box-shadow:0 10px 25px rgba(0,0,0,0.3);
+
+            text-align:center;
+
+            position:relative;
+        }
+
+        .login-box h1{
+
+            font-size:45px;
+
+            color:black;
+
+            margin-bottom:10px;
+        }
+
+        .login-box p{
+
+            color:gray;
+
+            margin-bottom:25px;
+        }
+
+        .login-box input{
+
+            width:100%;
+
+            padding:14px;
+
+            margin:10px 0;
+
+            border:1px solid #ddd;
+
+            border-radius:8px;
+
+            font-size:16px;
+
+            outline:none;
+        }
+
+        .login-box input:focus{
+
+            border:1px solid gold;
+        }
+
+        .login-btn{
+
+            width:100%;
+
+            padding:14px;
+
+            background:black;
+
+            color:white;
+
+            border:none;
+
+            border-radius:8px;
+
+            cursor:pointer;
+
+            font-size:18px;
+
+            margin-top:10px;
+
+            transition:0.3s;
+        }
+
+        .login-btn:hover{
+
+            background:gold;
+
+            color:black;
+        }
+
+        .google-btn{
+
+            width:100%;
+
+            padding:14px;
+
+            background:#4285F4;
+
+            color:white;
+
+            border:none;
+
+            border-radius:8px;
+
+            cursor:pointer;
+
+            font-size:16px;
+
+            margin-top:15px;
+        }
+
+        .switch{
+
+            margin-top:20px;
+
+            color:blue;
+
+            cursor:pointer;
+        }
+
+        .back-home{
+
+            display:block;
+
+            margin-top:18px;
+
+            color:black;
+
+            text-decoration:none;
+        }
+
+        .chatbot-btn{
+
+            position:fixed;
+
+            bottom:20px;
+
+            right:20px;
+
+            width:65px;
+
+            height:65px;
+
+            border-radius:50%;
+
+            border:none;
+
+            background:black;
+
+            color:white;
+
+            font-size:28px;
+
+            cursor:pointer;
+
+            box-shadow:0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .chatbot{
+
+            position:fixed;
+
+            bottom:100px;
+
+            right:20px;
+
+            width:320px;
+
+            background:white;
+
+            border-radius:15px;
+
+            overflow:hidden;
+
+            box-shadow:0 5px 20px rgba(0,0,0,0.3);
+
+            display:none;
+
+            flex-direction:column;
+        }
+
+        .chat-header{
+
+            background:black;
+
+            color:white;
+
+            padding:15px;
+
+            font-weight:bold;
+        }
+
+        .chat-messages{
+
+            height:300px;
+
+            overflow-y:auto;
+
+            padding:15px;
+
+            background:#f5f5f5;
+        }
+
+        .bot-message{
+
+            background:white;
+
+            padding:10px;
+
+            border-radius:10px;
+
+            margin-bottom:10px;
+        }
+
+        .chat-input{
+
+            display:flex;
+        }
+
+        .chat-input input{
+
+            flex:1;
+
+            border:none;
+
+            padding:12px;
+        }
+
+        .chat-input button{
+
+            width:80px;
+
+            border:none;
+
+            background:black;
+
+            color:white;
+
+            cursor:pointer;
+        }
+
+        @media(max-width:500px){
+
+            .login-box{
+
+                width:100%;
+            }
+
+            .chatbot{
+
+                width:90%;
+                right:5%;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+    <!-- LOGIN BOX -->
+
+    <div class="login-box">
+
+        <h1>
+
+            Style
+
+        </h1>
+
+        <p>
+
+            Know Your Style by Shivani Chaudhary
+
+        </p>
+
+
+        <!-- SIGNUP -->
+
+        <div id="signup-form">
+
+            <input 
+                type="text"
+                id="signup-name"
+                placeholder="Enter Name"
+            >
+
+            <input 
+                type="email"
+                id="signup-email"
+                placeholder="Enter Email"
+            >
+
+            <input 
+                type="text"
+                id="signup-phone"
+                placeholder="Enter Phone Number"
+            >
+
+            <input 
+                type="password"
+                id="signup-password"
+                placeholder="Enter Password"
+            >
+
+            <button 
+                class="login-btn"
+                onclick="signup()"
+            >
+
+                Sign Up
+
+            </button>
+
+        </div>
+
+
+        <!-- LOGIN -->
+
+        <div 
+            id="login-form"
+            style="display:none;"
+        >
+
+            <input 
+                type="text"
+                id="login-email"
+                placeholder="Email or Phone Number"
+            >
+
+            <input 
+                type="password"
+                id="login-password"
+                placeholder="Enter Password"
+            >
+
+            <button 
+                class="login-btn"
+                onclick="login()"
+            >
+
+                Login
+
+            </button>
+
+        </div>
+
+
+        <!-- GOOGLE LOGIN -->
+
+        <button 
+            class="google-btn"
+            onclick="googleLogin()"
+        >
+
+            Continue with Google
+
+        </button>
+
+
+        <!-- SWITCH -->
+
+        <div 
+            class="switch"
+            onclick="toggleForm()"
+        >
+
+            Already have an account? Login
+
+        </div>
+
+
+        <a 
+            href="index.html"
+            class="back-home"
+        >
+
+            Back to Home
+
+        </a>
+
+    </div>
+
+
+    <!-- CHATBOT BUTTON -->
+
+    <button 
+        class="chatbot-btn"
+        onclick="toggleChatbot()"
+    >
+
+        💬
+
+    </button>
+
+
+    <!-- CHATBOT -->
+
+    <div 
+        class="chatbot"
+        id="chatbot"
+    >
+
+        <div class="chat-header">
+
+            Style AI Assistant
+
+        </div>
+
+        <div 
+            class="chat-messages"
+            id="chat-messages"
+        >
+
+            <div class="bot-message">
+
+                Hi 👋  
+                Ask me fashion tips, colors, outfits or styling advice.
+
+            </div>
+
+        </div>
+
+        <div class="chat-input">
+
+            <input 
+                type="text"
+                id="chat-input"
+                placeholder="Ask anything..."
+            >
+
+            <button onclick="sendMessage()">
+
+                Send
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- FIREBASE -->
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
+
+    <script>
+
+        // FIREBASE CONFIG
+
+        const firebaseConfig = {
+
+            apiKey: "AIzaSyBe7fvs-XNJJ_VpBC4oMDKdx3NeojTiers",
+
+            authDomain: "style-96047.firebaseapp.com",
+
+            projectId: "style-96047",
+
+            storageBucket: "style-96047.firebasestorage.app",
+
+            messagingSenderId: "519184533147",
+
+            appId: "1:519184533147:web:d2ea3a401f1c432cc2e83e",
+
+            measurementId: "G-RYRPQMJ2DH"
+
+        };
+
+        firebase.initializeApp(firebaseConfig);
+
+
+        // TOGGLE LOGIN/SIGNUP
+
+        let isLogin = false;
+
+        function toggleForm(){
+
+            isLogin = !isLogin;
+
+            const signupForm = document.getElementById(
+
+                'signup-form'
+
+            );
+
+            const loginForm = document.getElementById(
+
+                'login-form'
+
+            );
+
+            const switchText = document.querySelector(
+
+                '.switch'
+
+            );
+
+            if(isLogin){
+
+                signupForm.style.display = 'none';
+
+                loginForm.style.display = 'block';
+
+                switchText.innerText =
+
+                "Don't have an account? Sign Up";
+
+            }
+
+            else{
+
+                signupForm.style.display = 'block';
+
+                loginForm.style.display = 'none';
+
+                switchText.innerText =
+
+                "Already have an account? Login";
+
+            }
+
+        }
+
+
+        // SIGNUP
+
+        async function signup(){
+
+            const name = document.getElementById(
+
+                'signup-name'
+
+            ).value;
+
+            const email = document.getElementById(
+
+                'signup-email'
+
+            ).value;
+
+            const phone = document.getElementById(
+
+                'signup-phone'
+
+            ).value;
+
+            const password = document.getElementById(
+
+                'signup-password'
+
+            ).value;
+
+
+            const response = await fetch(
+
+                'http://localhost:5000/api/signup',
+
+                {
+
+                    method:'POST',
+
+                    headers:{
+
+                        'Content-Type':'application/json'
+
+                    },
+
+                    body:JSON.stringify({
+
+                        name,
+                        email,
+                        phone,
+                        password
+
+                    })
+
+                }
+
+            );
+
+            const data = await response.json();
+
+            alert(data.message);
+
+        }
+
+
+        // LOGIN
+
+        async function login(){
+
+            const emailOrPhone = document.getElementById(
+
+                'login-email'
+
+            ).value;
+
+            const password = document.getElementById(
+
+                'login-password'
+
+            ).value;
+
+
+            const response = await fetch(
+
+                'http://localhost:5000/api/login',
+
+                {
+
+                    method:'POST',
+
+                    headers:{
+
+                        'Content-Type':'application/json'
+
+                    },
+
+                    body:JSON.stringify({
+
+                        emailOrPhone,
+                        password
+
+                    })
+
+                }
+
+            );
+
+            const data = await response.json();
+
+            if(data.message === 'Login Successful'){
+
+                localStorage.setItem(
+
+                    'styleUser',
+
+                    JSON.stringify(data.user)
+
+                );
+
+                localStorage.setItem(
+
+                    'isLoggedIn',
+
+                    'true'
+
+                );
+
+                alert('Login Successful');
+
+                window.location.href = 'index.html';
+
+            }
+
+            else{
+
+                alert(data.message);
+
+            }
+
+        }
+
+
+        // GOOGLE LOGIN
+
+        function googleLogin(){
+
+            const provider = new firebase.auth.GoogleAuthProvider();
+
+            firebase.auth()
+
+            .signInWithPopup(provider)
+
+            .then((result)=>{
+
+                const user = result.user;
+
+                localStorage.setItem(
+
+                    'styleUser',
+
+                    JSON.stringify({
+
+                        name:user.displayName,
+
+                        email:user.email,
+
+                        photo:user.photoURL
+
+                    })
+
+                );
+
+                localStorage.setItem(
+
+                    'isLoggedIn',
+
+                    'true'
+
+                );
+
+                alert('Google Login Successful');
+
+                window.location.href='index.html';
+
+            })
+
+            .catch((error)=>{
+
+                alert(error.message);
+
+            });
+
+        }
+
+
+        // CHATBOT
+
+        function toggleChatbot(){
+
+            const chatbot = document.getElementById(
+
+                'chatbot'
+
+            );
+
+            if(chatbot.style.display === 'flex'){
+
+                chatbot.style.display = 'none';
+
+            }
+
+            else{
+
+                chatbot.style.display = 'flex';
+
+            }
+
+        }
+
+
+        function sendMessage(){
+
+            const input = document.getElementById(
+
+                'chat-input'
+
+            );
+
+            const message = input.value;
+
+            const messages = document.getElementById(
+
+                'chat-messages'
+
+            );
+
+            if(message.trim() === '') return;
+
+            messages.innerHTML += `
+
+                <div class="bot-message">
+
+                    You: ${message}
+
+                </div>
+
+            `;
+
+            let reply = "Try black and white outfits 👗";
+
+            if(message.toLowerCase().includes('jeans')){
+
+                reply = "Blue denim with white tops looks stylish.";
+
+            }
+
+            if(message.toLowerCase().includes('party')){
+
+                reply = "Try a black dress with heels for party look.";
+
+            }
+
+            if(message.toLowerCase().includes('shoes')){
+
+                reply = "White sneakers match almost everything.";
+
+            }
+
+            messages.innerHTML += `
+
+                <div class="bot-message">
+
+                    AI: ${reply}
+
+                </div>
+
+            `;
+
+            input.value = '';
+
+            messages.scrollTop = messages.scrollHeight;
+
+        }
+
+    </script>
+
+</body>
+
+</html>
